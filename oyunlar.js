@@ -1,0 +1,62 @@
+// Oyun listesi. Bir oyun Google Play'de herkese açılınca "play" satırına
+// mağaza linkini yaz: o zaman "Yakında" yerine "Google Play'den indir" çıkar.
+const DEMO_SURESI = 180; // saniye (3 dakika)
+
+const OYUNLAR = [
+  {
+    id: "fudeki",
+    ad: "Fudeki",
+    altbaslik: "Çiz ve Fethet",
+    ozet: "Ne çizersen savaşçı olsun! Mürekkep ordunla yokai kalelerini yık.",
+    etiket: ["Strateji", "Çizim"],
+    renk: "#c8372d",
+    durum: "Testte",
+    ekran: 3,
+    play: "",
+  },
+  {
+    id: "patikat",
+    ad: "Patikat",
+    altbaslik: "Kedi Koşusu",
+    ozet: "İstanbul çatılarında koş, Karabaş'tan kaç, tüylü kedine bak ve evini süsle.",
+    etiket: ["Koşu", "3B", "Kedi"],
+    renk: "#e8902a",
+    durum: "Testte",
+    ekran: 3,
+    agir: true,
+    play: "",
+  },
+  {
+    id: "patipat",
+    ad: "Patipat",
+    altbaslik: "Kedili Blok Bulmacası",
+    ozet: "Kedi bloklarını yerleştir, sıraları doldur, İstanbul'un sokak yavrularını topla.",
+    etiket: ["Bulmaca", "Kedi"],
+    renk: "#2aa8a0",
+    durum: "Yakında",
+    ekran: 2,
+    play: "",
+  },
+  {
+    id: "nightvane",
+    ad: "Nightvane",
+    altbaslik: "Fener ve Kervan",
+    ozet: "Fenerini yak, kafeslerdeki kahramanları kurtar, kervanını büyütüp geceden sağ çık.",
+    etiket: ["Hayatta kalma", "Aksiyon"],
+    renk: "#5b4bb7",
+    durum: "Geliştiriliyor",
+    ekran: 3,
+    play: "",
+  },
+  {
+    id: "golge-kosusu",
+    ad: "Gölge Koşusu",
+    altbaslik: "Ninja Koşusu",
+    ozet: "Tapınağa uzanan merdivenlerde koş, her bölümün sonunda ustayla kılıç düellosu yap.",
+    etiket: ["Koşu", "3B", "Ninja"],
+    renk: "#2f3e5c",
+    durum: "Geliştiriliyor",
+    ekran: 2,
+    play: "",
+  },
+];

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Demo · BK mobil</title>
+<link rel="icon" href="gorsel/patipat-ikon.png">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #17151a; color: #fff;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .bar {
+    flex: none; height: 52px; padding: 0 12px;
+    display: flex; align-items: center; gap: 10px;
+    background: #211e25; border-bottom: 1px solid #2f2b35;
+  }
+  .geri { color: #d9d2c7; text-decoration: none; font-size: 15px; padding: 8px 6px; white-space: nowrap; }
+  .baslik { display: flex; align-items: center; gap: 8px; font-weight: 700; min-width: 0; }
+  .baslik img { width: 30px; height: 30px; border-radius: 8px; }
+  .baslik span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bosluk { flex: 1; }
+  .sayac {
+    font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px;
+    padding: 6px 10px; border-radius: 10px; background: #2f2b35; color: #f3d9a8;
+    white-space: nowrap;
+  }
+  .sayac.az { background: #6b2a22; color: #fff; }
+  .indir {
+    font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap;
+    padding: 8px 14px; border-radius: 10px; border: 0; cursor: pointer;
+    background: #fff; color: #17151a; text-decoration: none;
+  }
+
+  .sahne { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .cerceve {
+    height: 100%; aspect-ratio: 9 / 16; max-width: 100%;
+    border-radius: 18px; overflow: hidden; background: #000;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    position: relative;
+  }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .perde {
+    position: absolute; inset: 0; display: none;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(23,21,26,.94); padding: 28px;
+  }
+  .perde.acik { display: flex; }
+  .perde-ic { max-width: 320px; }
+  .perde img { width: 96px; height: 96px; border-radius: 22px; }
+  .perde h2 { font-size: 26px; margin: 16px 0 8px; }
+  .perde p { color: #d9d2c7; margin: 0 0 22px; line-height: 1.5; }
+  .perde .indir { display: block; padding: 14px; font-size: 16px; margin-bottom: 10px; }
+  .perde .indir.yakinda { background: #2f2b35; color: #bdb4a7; cursor: default; }
+  .perde .ikincil { display: block; color: #d9d2c7; padding: 10px; font-size: 15px; }
+
+  @media (max-width: 600px) {
+    .sahne { padding: 0; }
+    .cerceve { height: 100%; width: 100%; aspect-ratio: auto; border-radius: 0; }
+    .geri .uzun { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a class="geri" href="./">← <span class="uzun">Oyunlar</span></a>
+    <div class="baslik"><img id="ikon" alt=""><span id="ad"></span></div>
+    <div class="bosluk"></div>
+    <div class="sayac" id="sayac" title="Kalan demo süresi">Yükleniyor…</div>
+    <a class="indir" id="ustIndir"></a>
+  </div>
+
+  <div class="sahne">
+    <div class="cerceve">
+      <iframe id="oyun" allow="autoplay; fullscreen; gamepad" title="Oyun demosu"></iframe>
+      <div class="perde" id="perde">
+        <div class="perde-ic">
+          <img id="perdeIkon" alt="">
+          <h2 id="perdeBaslik"></h2>
+          <p id="perdeMetin"></p>
+          <a class="indir" id="perdeIndir"></a>
+          <a class="ikincil" id="perdeDevam" href="#">Oyuna dön</a>
+          <a class="ikincil" href="./">Diğer oyunlara bak</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="oyunlar.js"></script>
+<script>
+  const kimlik = new URLSearchParams(location.search).get("oyun");
+  const o = OYUNLAR.find(x => x.id === kimlik);
+  if (!o) location.replace("./");
+
+  document.title = `${o.ad} demo · BK mobil`;
+  for (const id of ["ikon", "perdeIkon"]) document.getElementById(id).src = `gorsel/${o.id}-ikon.png`;
+  document.getElementById("ad").textContent = o.ad;
+
+  // İndir düğmeleri: Play linki varsa mağazaya gider, yoksa "Yakında"
+  function indirAyarla(el, uzun) {
+    if (o.play) {
+      el.href = o.play; el.target = "_blank"; el.rel = "noopener";
+      el.textContent = uzun ? "Google Play'den indir" : "İndir";
+    } else {
+      el.removeAttribute("href");
+      el.textContent = uzun ? "Yakında Google Play'de" : "Yakında";
+      el.classList.add("yakinda");
+    }
+  }
+  const ustIndir = document.getElementById("ustIndir");
+  indirAyarla(ustIndir, false);
+  indirAyarla(document.getElementById("perdeIndir"), true);
+
+  const perde = document.getElementById("perde");
+  const perdeDevam = document.getElementById("perdeDevam");
+  const iframe = document.getElementById("oyun");
+  const sayac = document.getElementById("sayac");
+  let bitti = false;
+
+  function perdeAc(sureBitti) {
+    perde.classList.add("acik");
+    document.getElementById("perdeBaslik").textContent = sureBitti ? "Demo bitti!" : `${o.ad}`;
+    document.getElementById("perdeMetin").textContent = o.play
+      ? `Beğendin mi? Tam sürümü telefonunda ücretsiz oyna.`
+      : `Beğendin mi? ${o.ad} çok yakında Google Play'de, ücretsiz.`;
+    perdeDevam.style.display = sureBitti ? "none" : "block";
+  }
+  ustIndir.addEventListener("click", e => { if (!o.play) { e.preventDefault(); perdeAc(bitti); } });
+  perdeDevam.addEventListener("click", e => { e.preventDefault(); perde.classList.remove("acik"); iframe.focus(); });
+
+  // Süre, oyun yüklenip açılınca başlar; sekme arka plandayken durur.
+  let kalan = DEMO_SURESI, basladi = false, son = 0;
+  function yaz() {
+    const m = Math.floor(kalan / 60), s = Math.floor(kalan % 60);
+    sayac.textContent = `${m}:${String(s).padStart(2, "0")}`;
+    sayac.classList.toggle("az", kalan <= 30);
+  }
+  function bitir() {
+    bitti = true;
+    kalan = 0; yaz();
+    iframe.src = "about:blank";   // oyunu ve sesini durdur
+    perdeAc(true);
+  }
+  setInterval(() => {
+    if (bitti) return;
+    if (!basladi) {
+      const d = iframe.contentDocument;
+      if (d && d.readyState === "complete" && d.querySelector("canvas") && !d.getElementById("status")) {
+        basladi = true; son = performance.now(); yaz();
+      }
+      return;
+    }
+    const simdi = performance.now();
+    if (!document.hidden) kalan -= (simdi - son) / 1000;
+    son = simdi;
+    if (kalan <= 0) bitir(); else yaz();
+  }, 250);
+
+  iframe.src = `oyunlar/${o.id}/oyun.html`;
+  iframe.addEventListener("load", () => iframe.focus());
+</script>
+</body>
+</html>
