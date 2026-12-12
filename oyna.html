@@ -145,6 +145,14 @@
     kalan = 0; yaz();
     iframe.src = "about:blank";   // oyunu ve sesini durdur
     perdeAc(true);
+    // Oyun Play'de yayındaysa ziyaretçiyi 3 sn sonra doğrudan mağaza sayfasına götür
+    if (o.play) {
+      let n = 3;
+      const metin = document.getElementById("perdeMetin");
+      const say = () => { metin.textContent = `Beğendin mi? ${n} sn içinde Google Play'e gidiyorsun…`; };
+      say();
+      const t = setInterval(() => { n--; if (n > 0) { say(); } else { clearInterval(t); location.href = o.play; } }, 1000);
+    }
   }
   setInterval(() => {
     if (bitti) return;

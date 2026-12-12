@@ -1,6 +1,6 @@
 // Oyun listesi. Bir oyun Google Play'de herkese açılınca "play" satırına
 // mağaza linkini yaz: o zaman "Yakında" yerine "Google Play'den indir" çıkar.
-const DEMO_SURESI = 180; // saniye (3 dakika)
+const DEMO_SURESI = 90; // saniye (1,5 dakika): tadı kalsın, Play'e gitsinler
 
 const OYUNLAR = [
   {
@@ -30,11 +30,11 @@ const OYUNLAR = [
     id: "patipat",
     ad: "Patipat",
     altbaslik: "Kedili Blok Bulmacası",
-    ozet: "Kedi bloklarını yerleştir, sıraları doldur, İstanbul'un sokak yavrularını topla.",
+    ozet: "Kedi bloklarını yerleştir, sıraları temizle; Mahalle Macerası'nda ilerle, 36 kedi kartını topla.",
     etiket: ["Bulmaca", "Kedi"],
     renk: "#2aa8a0",
-    durum: "Yakında",
-    ekran: 2,
+    durum: "Testte",
+    ekran: 3,
     play: "",
   },
   {
