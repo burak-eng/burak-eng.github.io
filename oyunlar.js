@@ -21,10 +21,10 @@ const OYUNLAR = [
     ozet: "İstanbul çatılarında koş, Karabaş'tan kaç, tüylü kedine bak ve evini süsle.",
     etiket: ["Koşu", "3B", "Kedi"],
     renk: "#e8902a",
-    durum: "Testte",
+    durum: "Yayında",
     ekran: 3,
     agir: true,
-    play: "",
+    play: "https://play.google.com/store/apps/details?id=com.patikat.oyun",
   },
   {
     id: "patipat",
