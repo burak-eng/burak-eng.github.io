@@ -6,58 +6,58 @@
 <title>Demo · BK mobil</title>
 <link rel="icon" href="gorsel/patipat-ikon.png">
 <style>
+  @font-face { font-family: "Baloo 2"; src: url("yazi/baloo2.woff") format("woff"); font-weight: 400 800; font-display: swap; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #17151a; color: #fff;
+    font-family: "Baloo 2", system-ui, sans-serif; font-weight: 500;
+    background: var(--renk, #2b1748); color: #fff;
     display: flex; flex-direction: column;
     overflow: hidden;
   }
   .bar {
     flex: none; height: 52px; padding: 0 12px;
     display: flex; align-items: center; gap: 10px;
-    background: #211e25; border-bottom: 1px solid #2f2b35;
+    background: rgba(0,0,0,.22);
   }
-  .geri { color: #d9d2c7; text-decoration: none; font-size: 15px; padding: 8px 6px; white-space: nowrap; }
+  .geri { color: #fff; text-decoration: none; font-size: 15px; padding: 8px 6px; white-space: nowrap; }
   .baslik { display: flex; align-items: center; gap: 8px; font-weight: 700; min-width: 0; }
   .baslik img { width: 30px; height: 30px; border-radius: 8px; }
   .baslik span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bosluk { flex: 1; }
   .sayac {
     font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px;
-    padding: 6px 10px; border-radius: 10px; background: #2f2b35; color: #f3d9a8;
+    padding: 6px 10px; border-radius: 10px; background: #ffd23f; color: #2b1748;
     white-space: nowrap;
   }
-  .sayac.az { background: #6b2a22; color: #fff; }
+  .sayac.az { background: #fff; color: #c02314; }
   .indir {
     font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap;
     padding: 8px 14px; border-radius: 10px; border: 0; cursor: pointer;
-    background: #fff; color: #17151a; text-decoration: none;
+    background: #fff; color: #2b1748; text-decoration: none;
   }
 
   .sahne { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
   .cerceve {
     height: 100%; aspect-ratio: 9 / 16; max-width: 100%;
     border-radius: 18px; overflow: hidden; background: #000;
-    box-shadow: 0 10px 40px rgba(0,0,0,.5);
-    position: relative;
+        position: relative;
   }
   iframe { width: 100%; height: 100%; border: 0; display: block; }
 
   .perde {
     position: absolute; inset: 0; display: none;
     align-items: center; justify-content: center; text-align: center;
-    background: rgba(23,21,26,.94); padding: 28px;
+    background: var(--renk, #2b1748); padding: 28px;
   }
   .perde.acik { display: flex; }
   .perde-ic { max-width: 320px; }
   .perde img { width: 96px; height: 96px; border-radius: 22px; }
-  .perde h2 { font-size: 26px; margin: 16px 0 8px; }
-  .perde p { color: #d9d2c7; margin: 0 0 22px; line-height: 1.5; }
+  .perde h2 { font-size: 36px; line-height: 1.1; margin: 16px 0 8px; }
+  .perde p { color: #fff; margin: 0 0 22px; line-height: 1.5; }
   .perde .indir { display: block; padding: 14px; font-size: 16px; margin-bottom: 10px; }
-  .perde .indir.yakinda { background: #2f2b35; color: #bdb4a7; cursor: default; }
-  .perde .ikincil { display: block; color: #d9d2c7; padding: 10px; font-size: 15px; }
+  .perde .indir.yakinda { background: rgba(0,0,0,.25); color: #fff; cursor: default; }
+  .perde .ikincil { display: block; color: #fff; padding: 10px; font-size: 15px; }
 
   @media (max-width: 600px) {
     .sahne { padding: 0; }
@@ -97,6 +97,7 @@
   const o = OYUNLAR.find(x => x.id === kimlik);
   if (!o) location.replace("./");
 
+  document.documentElement.style.setProperty("--renk", o.renk);
   document.title = `${o.ad} demo · BK mobil`;
   for (const id of ["ikon", "perdeIkon"]) document.getElementById(id).src = `gorsel/${o.id}-ikon.png`;
   document.getElementById("ad").textContent = o.ad;
@@ -138,21 +139,15 @@
   function yaz() {
     const m = Math.floor(kalan / 60), s = Math.floor(kalan % 60);
     sayac.textContent = `${m}:${String(s).padStart(2, "0")}`;
-    sayac.classList.toggle("az", kalan <= 30);
+    sayac.classList.toggle("az", kalan <= 10);
   }
   function bitir() {
     bitti = true;
     kalan = 0; yaz();
     iframe.src = "about:blank";   // oyunu ve sesini durdur
     perdeAc(true);
-    // Oyun Play'de yayındaysa ziyaretçiyi 3 sn sonra doğrudan mağaza sayfasına götür
-    if (o.play) {
-      let n = 3;
-      const metin = document.getElementById("perdeMetin");
-      const say = () => { metin.textContent = `Beğendin mi? ${n} sn içinde Google Play'e gidiyorsun…`; };
-      say();
-      const t = setInterval(() => { n--; if (n > 0) { say(); } else { clearInterval(t); location.href = o.play; } }, 1000);
-    }
+    // Oyun Play'de yayındaysa ziyaretçi beklemeden mağaza sayfasına gider (geri dönerse perde açık durur)
+    if (o.play) location.href = o.play;
   }
   setInterval(() => {
     if (bitti) return;

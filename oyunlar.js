@@ -1,6 +1,6 @@
 // Oyun listesi. Bir oyun Google Play'de herkese açılınca "play" satırına
 // mağaza linkini yaz: o zaman "Yakında" yerine "Google Play'den indir" çıkar.
-const DEMO_SURESI = 90; // saniye (1,5 dakika): tadı kalsın, Play'e gitsinler
+const DEMO_SURESI = 45; // saniye: tadı kalsın, Play'e gitsinler
 
 const OYUNLAR = [
   {
@@ -9,10 +9,10 @@ const OYUNLAR = [
     altbaslik: "Çiz ve Fethet",
     ozet: "Ne çizersen savaşçı olsun! Mürekkep ordunla yokai kalelerini yık.",
     etiket: ["Strateji", "Çizim"],
-    renk: "#c8372d",
-    durum: "Testte",
+    renk: "#cf3527",
+    durum: "Yayında",
     ekran: 3,
-    play: "",
+    play: "https://play.google.com/store/apps/details?id=com.fudeki.game",
   },
   {
     id: "patikat",
@@ -20,7 +20,7 @@ const OYUNLAR = [
     altbaslik: "Kedi Koşusu",
     ozet: "İstanbul çatılarında koş, Karabaş'tan kaç, tüylü kedine bak ve evini süsle.",
     etiket: ["Koşu", "3B", "Kedi"],
-    renk: "#e8902a",
+    renk: "#1777ba",
     durum: "Yayında",
     ekran: 3,
     agir: true,
@@ -28,11 +28,11 @@ const OYUNLAR = [
   },
   {
     id: "patipat",
-    ad: "Patipat",
-    altbaslik: "Kedili Blok Bulmacası",
-    ozet: "Kedi bloklarını yerleştir, sıraları temizle; Mahalle Macerası'nda ilerle, 36 kedi kartını topla.",
+    ad: "Patiblast",
+    altbaslik: "Kedili Blok Bulmaca",
+    ozet: "Kedi bloklarını yerleştir, sıraları temizle; Mahalle Macerası'nda ilerle, 52 kedi kartını topla.",
     etiket: ["Bulmaca", "Kedi"],
-    renk: "#2aa8a0",
+    renk: "#7a45c9",
     durum: "Testte",
     ekran: 3,
     play: "",
@@ -43,7 +43,7 @@ const OYUNLAR = [
     altbaslik: "Fener ve Kervan",
     ozet: "Fenerini yak, kafeslerdeki kahramanları kurtar, kervanını büyütüp geceden sağ çık.",
     etiket: ["Hayatta kalma", "Aksiyon"],
-    renk: "#5b4bb7",
+    renk: "#2d2a72",
     durum: "Geliştiriliyor",
     ekran: 3,
     play: "",
@@ -54,7 +54,7 @@ const OYUNLAR = [
     altbaslik: "Ninja Koşusu",
     ozet: "Tapınağa uzanan merdivenlerde koş, her bölümün sonunda ustayla kılıç düellosu yap.",
     etiket: ["Koşu", "3B", "Ninja"],
-    renk: "#2f3e5c",
+    renk: "#12706a",
     durum: "Geliştiriliyor",
     ekran: 2,
     play: "",
