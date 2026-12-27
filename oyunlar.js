@@ -1,6 +1,6 @@
 // Oyun listesi. Bir oyun Google Play'de herkese açılınca "play" satırına
 // mağaza linkini yaz: o zaman "Yakında" yerine "Google Play'den indir" çıkar.
-const DEMO_SURESI = 45; // saniye: tadı kalsın, Play'e gitsinler
+const DEMO_SURESI = 30; // saniye: tadı kalsın, Play'e gitsinler
 
 const OYUNLAR = [
   {
